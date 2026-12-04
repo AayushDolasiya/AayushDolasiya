@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | AAYUSH</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F5F1E8',
+            'paper-white': '#FFFDF7',
+            'ink-primary': '#171717',
+            'ink-secondary': '#57534C',
+            'highlight-yellow': '#F5D547',
+            'accent-red': '#E94B3C',
+          },
+          fontFamily: {
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            hand: ['"Caveat"', '"Kalam"', 'cursive'],
+            body: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F5F1E8;
+      color: #171717;
+      background-image: radial-gradient(rgba(87, 83, 76, 0.12) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .ink-border {
+      border: 2px solid #171717;
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+    }
+    .ink-border-lg {
+      border: 2px solid #171717;
+      border-radius: 12px 28px 14px 34px / 24px 14px 28px 16px;
+    }
+    .paper-shadow {
+      box-shadow: 4px 6px 0px rgba(23, 23, 23, 0.95);
+    }
+    .tape-strip {
+      position: absolute;
+      background: rgba(240, 230, 205, 0.85);
+      border-left: 2px dashed rgba(200, 185, 150, 0.6);
+      border-right: 2px dashed rgba(200, 185, 150, 0.6);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(1px);
+      pointer-events: none;
+    }
+    .marker-yellow {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+    .marker-yellow::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 2px;
+      top: 35%;
+      background-color: rgba(245, 213, 71, 0.78);
+      z-index: -1;
+      transform: rotate(-0.75deg) skewX(-2deg);
+      border-radius: 3px 6px 4px 7px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased min-h-screen flex items-center justify-center p-6 selection:bg-highlight-yellow selection:text-ink-primary">
+  <main class="max-w-xl w-full">
+    <div class="bg-paper-white ink-border-lg p-8 sm:p-12 paper-shadow relative transform -rotate-1 text-center">
+      <div class="tape-strip -top-4 left-1/2 -translate-x-1/2 w-28 h-7 rotate-[2deg]"></div>
+
+      <div class="inline-block font-mono text-xs font-bold uppercase tracking-widest bg-highlight-yellow px-3 py-1 ink-border mb-4">
+        ERROR 404 // MISSING PAGE
+      </div>
+
+      <h1 class="text-5xl sm:text-7xl font-extrabold uppercase tracking-tighter text-ink-primary">
+        PAGE <span class="marker-yellow">NOT FOUND</span>
+      </h1>
+
+      <p class="font-hand text-xl sm:text-2xl text-ink-secondary mt-4">
+        "Looks like this sketchbook page was torn out or never drawn."
+      </p>
+
+      <div class="mt-8">
+        <a href="./"
+          class="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-base sm:text-lg tracking-wider uppercase text-ink-primary">
+          <span class="relative z-10 flex items-center gap-2">
+            ← BACK TO PORTFOLIO
+          </span>
+          <svg
+            class="absolute inset-0 w-full h-full text-ink-primary group-hover:scale-105 group-hover:text-accent-red transition-all duration-300"
+            viewBox="0 0 180 60" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round">
+            <path d="M12,30 C12,12 80,8 165,12 C175,25 174,48 160,52 C100,56 20,55 12,40 C10,32 15,18 45,12" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>
