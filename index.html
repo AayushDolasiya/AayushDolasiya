@@ -1169,7 +1169,11 @@
           <!-- Top Washi Tape -->
           <div class="tape-strip -top-4 left-1/4 w-36 h-8 rotate-[-1deg]"></div>
 
-          <form id="contact-form" class="space-y-8" onsubmit="event.preventDefault(); handleFormSubmit();">
+          <form id="contact-form" class="space-y-8">
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <input type="hidden" name="subject" value="New Message from Portfolio" />
+            <input type="hidden" name="from_name" value="Aayush Portfolio" />
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
 
             <!-- Field 01: Name -->
             <div class="relative">
@@ -1177,7 +1181,7 @@
                 class="block font-sans font-bold text-xs uppercase tracking-wider text-ink-secondary mb-1">
                 01 // WHAT SHOULD I CALL YOU?
               </label>
-              <input type="text" id="name" required placeholder="e.g. Maya Lin or Alex Morgan"
+              <input type="text" id="name" name="name" required placeholder="e.g. Maya Lin or Alex Morgan"
                 class="w-full bg-transparent py-2 text-xl font-hand text-ink-primary placeholder:text-ink-secondary/40 focus:outline-none border-b-2 border-ink-primary focus:border-accent-red transition-colors" />
               <!-- Hand drawn subtle line accent -->
             </div>
@@ -1188,7 +1192,7 @@
                 class="block font-sans font-bold text-xs uppercase tracking-wider text-ink-secondary mb-1">
                 02 // YOUR EMAIL ADDRESS
               </label>
-              <input type="email" id="email" required placeholder="name@company.com"
+              <input type="email" id="email" name="email" required placeholder="name@company.com"
                 class="w-full bg-transparent py-2 text-xl font-hand text-ink-primary placeholder:text-ink-secondary/40 focus:outline-none border-b-2 border-ink-primary focus:border-accent-red transition-colors" />
             </div>
 
@@ -1198,7 +1202,7 @@
                 class="block font-sans font-bold text-xs uppercase tracking-wider text-ink-secondary mb-1">
                 03 // WHAT'S ON YOUR MIND? (PROJECT, ROLE, OR JUST SAYING HI)
               </label>
-              <textarea id="idea" rows="4" required
+              <textarea id="idea" name="message" rows="4" required
                 placeholder="Tell me about the concept, timeline, or idea you're sketching out..."
                 class="w-full bg-transparent py-2 text-xl font-hand text-ink-primary placeholder:text-ink-secondary/40 focus:outline-none border-b-2 border-ink-primary focus:border-accent-red transition-colors resize-none"></textarea>
             </div>

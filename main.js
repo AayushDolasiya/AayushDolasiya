@@ -115,14 +115,64 @@ if (mobileBtn && mobileMenu) {
   });
 }
 
-// 6. Interactive Contact Form Submission with Scribble Feedback
-function handleFormSubmit() {
-  const feedback = document.getElementById('form-feedback');
-  const btn = document.getElementById('send-btn');
-  feedback.style.opacity = '1';
-  btn.classList.add('pointer-events-none');
-  btn.innerHTML = `<span class="relative z-10 flex items-center gap-2 text-accent-red font-bold">✓ NOTE DELIVERED</span>`;
-  setTimeout(() => {
-    document.getElementById('contact-form').reset();
-  }, 1000);
+// 6. Interactive Contact Form Submission via Web3Forms
+const contactForm = document.getElementById('contact-form');
+const formFeedback = document.getElementById('form-feedback');
+const sendBtn = document.getElementById('send-btn');
+
+if (contactForm && formFeedback && sendBtn) {
+  const originalBtnHTML = sendBtn.innerHTML;
+
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(contactForm);
+    const accessKey = formData.get('access_key');
+
+    if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      formFeedback.textContent = 'Form key not configured yet — please email aayushdolasiya226@gmail.com directly.';
+      formFeedback.style.opacity = '1';
+      return;
+    }
+
+    sendBtn.disabled = true;
+    sendBtn.classList.add('pointer-events-none', 'opacity-75');
+    sendBtn.innerHTML = `<span class="relative z-10 flex items-center gap-2 text-ink-primary font-bold">SENDING...</span>`;
+    formFeedback.style.opacity = '0';
+
+    try {
+      const payload = Object.fromEntries(formData.entries());
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        formFeedback.textContent = "✓ Note delivered! I'll reply within 24h.";
+        formFeedback.style.opacity = '1';
+        sendBtn.innerHTML = `<span class="relative z-10 flex items-center gap-2 text-accent-red font-bold">✓ NOTE DELIVERED</span>`;
+        contactForm.reset();
+
+        setTimeout(() => {
+          sendBtn.disabled = false;
+          sendBtn.classList.remove('pointer-events-none', 'opacity-75');
+          sendBtn.innerHTML = originalBtnHTML;
+        }, 4000);
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+    } catch (error) {
+      formFeedback.textContent = 'Could not send note. Please email aayushdolasiya226@gmail.com directly.';
+      formFeedback.style.opacity = '1';
+      sendBtn.disabled = false;
+      sendBtn.classList.remove('pointer-events-none', 'opacity-75');
+      sendBtn.innerHTML = originalBtnHTML;
+    }
+  });
 }
