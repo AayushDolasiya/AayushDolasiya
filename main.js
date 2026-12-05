@@ -1,62 +1,95 @@
-// 2. Custom Hand-Drawn Cursor Logic (Desktop fine-pointer only, resize-safe)
+// 2. Custom Hand-Drawn Cursor Logic (Desktop fine-pointer only, GPU-composited + rAF)
 const cursor = document.getElementById('custom-cursor');
+const cursorDot = document.getElementById('custom-cursor-dot');
 const cursorLabel = document.getElementById('cursor-label');
 const desktopPointerQuery = window.matchMedia('(pointer: fine) and (min-width: 769px)');
 
 if (cursor && cursorLabel) {
   const isDesktopPointer = () => desktopPointerQuery.matches;
+  let mouseX = -100;
+  let mouseY = -100;
+  let cursorRafPending = false;
+
+  const renderCursor = () => {
+    cursorRafPending = false;
+    const pos = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+    cursor.style.transform = pos;
+    cursorLabel.style.transform = pos;
+  };
 
   window.addEventListener('mousemove', (e) => {
     if (!isDesktopPointer()) return;
-    cursor.style.left = `${e.clientX}px`;
-    cursor.style.top = `${e.clientY}px`;
-    cursorLabel.style.left = `${e.clientX}px`;
-    cursorLabel.style.top = `${e.clientY}px`;
-  });
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (!cursorRafPending) {
+      cursorRafPending = true;
+      requestAnimationFrame(renderCursor);
+    }
+  }, { passive: true });
 
   // Expand on links & buttons
+  const dotTarget = cursorDot || cursor;
   document.querySelectorAll('a, button, input, textarea, .tool-sticker').forEach(el => {
     el.addEventListener('mouseenter', () => {
       if (!isDesktopPointer()) return;
-      cursor.style.transform = 'translate(-50%, -50%) scale(2.2)';
-      cursor.style.backgroundColor = '#E94B3C'; // Red ink accent
+      dotTarget.style.transform = 'translate(-50%, -50%) scale(2.2)';
+      dotTarget.style.backgroundColor = '#E94B3C'; // Red ink accent
     });
     el.addEventListener('mouseleave', () => {
-      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-      cursor.style.backgroundColor = '#171717';
+      dotTarget.style.transform = 'translate(-50%, -50%) scale(1)';
+      dotTarget.style.backgroundColor = '#171717';
     });
   });
 
   // Show VIEW ↗ label on project cards
+  const labelInner = cursorLabel.firstElementChild || cursorLabel;
   document.querySelectorAll('.project-card').forEach(card => {
     card.addEventListener('mouseenter', () => {
       if (!isDesktopPointer()) return;
-      cursorLabel.style.opacity = '1';
-      cursorLabel.style.transform = 'translate(-50%, -36px) scale(1)';
+      labelInner.style.opacity = '1';
+      labelInner.style.transform = 'translate(-50%, -36px) scale(1)';
     });
     card.addEventListener('mouseleave', () => {
-      cursorLabel.style.opacity = '0';
-      cursorLabel.style.transform = 'translate(-50%, -30px) scale(0.75)';
+      labelInner.style.opacity = '0';
+      labelInner.style.transform = 'translate(-50%, -30px) scale(0.75)';
     });
   });
 }
 
-// 3. Signature Continuous Ink Scroll Line Animation
+// 3. Signature Continuous Ink Scroll Line Animation (rAF-throttled)
 const signaturePath = document.getElementById('signature-ink-path');
 if (signaturePath) {
   const pathLength = signaturePath.getTotalLength();
   signaturePath.style.strokeDasharray = pathLength;
   signaturePath.style.strokeDashoffset = pathLength;
 
+  let maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+  let scrollRafPending = false;
+  let lastOffset = -1;
+
   const updateScrollLine = () => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercentage = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+    scrollRafPending = false;
+    const scrollPercentage = window.scrollY / maxScroll;
     const drawLength = pathLength * Math.min(Math.max(scrollPercentage * 1.1, 0.05), 1);
-    signaturePath.style.strokeDashoffset = pathLength - drawLength;
+    const nextOffset = pathLength - drawLength;
+    if (Math.abs(nextOffset - lastOffset) > 0.5) {
+      lastOffset = nextOffset;
+      signaturePath.style.strokeDashoffset = nextOffset;
+    }
   };
 
-  window.addEventListener('scroll', updateScrollLine, { passive: true });
-  window.addEventListener('resize', updateScrollLine, { passive: true });
+  const scheduleScrollLine = () => {
+    if (!scrollRafPending) {
+      scrollRafPending = true;
+      requestAnimationFrame(updateScrollLine);
+    }
+  };
+
+  window.addEventListener('scroll', scheduleScrollLine, { passive: true });
+  window.addEventListener('resize', () => {
+    maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    scheduleScrollLine();
+  }, { passive: true });
   updateScrollLine();
 }
 

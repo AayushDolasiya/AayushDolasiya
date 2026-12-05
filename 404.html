@@ -9,30 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#F5F1E8',
-            'paper-white': '#FFFDF7',
-            'ink-primary': '#171717',
-            'ink-secondary': '#57534C',
-            'highlight-yellow': '#F5D547',
-            'accent-red': '#E94B3C',
-          },
-          fontFamily: {
-            sans: ['"Space Grotesk"', 'sans-serif'],
-            hand: ['"Caveat"', '"Kalam"', 'cursive'],
-            body: ['"Inter"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="tailwind.css">
   <style>
     body {
       background-color: #F5F1E8;
@@ -57,7 +36,6 @@
       border-left: 2px dashed rgba(200, 185, 150, 0.6);
       border-right: 2px dashed rgba(200, 185, 150, 0.6);
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-      backdrop-filter: blur(1px);
       pointer-events: none;
     }
     .marker-yellow {

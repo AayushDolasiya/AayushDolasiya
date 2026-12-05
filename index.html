@@ -12,35 +12,14 @@
     content="Creative Full-Stack Developer portfolio — selected works, developer toolbox, and contact.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <!-- Google Fonts: Space Grotesk for architectural boldness, Caveat & Kalam for authentic ink handwriting -->
+  <!-- Google Fonts: Space Grotesk for architectural boldness, Caveat for authentic ink handwriting -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#F5F1E8',
-            'paper-white': '#FFFDF7',
-            'ink-primary': '#171717',
-            'ink-secondary': '#57534C',
-            'highlight-yellow': '#F5D547',
-            'accent-red': '#E94B3C',
-          },
-          fontFamily: {
-            sans: ['"Space Grotesk"', 'sans-serif'],
-            hand: ['"Caveat"', '"Kalam"', 'cursive'],
-            body: ['"Inter"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Pre-built Tailwind CSS -->
+  <link rel="stylesheet" href="tailwind.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -54,23 +33,21 @@
   <div class="notebook-margin-line hidden lg:block"></div>
 
   <!-- Interactive Custom Cursor -->
-  <div id="custom-cursor"
-    class="fixed top-0 left-0 w-4 h-4 bg-ink-primary rounded-full pointer-events-none z-[100] -translate-x-1/2 -translate-y-1/2 transition-transform duration-75 ease-out">
+  <div id="custom-cursor" style="transform: translate3d(-100px, -100px, 0);"
+    class="fixed top-0 left-0 pointer-events-none z-[100] will-change-transform">
+    <span id="custom-cursor-dot"
+      class="block w-4 h-4 bg-ink-primary rounded-full -translate-x-1/2 -translate-y-1/2 transition-transform duration-75 ease-out"></span>
   </div>
-  <div id="cursor-label"
-    class="fixed top-0 left-0 font-hand font-bold text-xs bg-highlight-yellow text-ink-primary px-2 py-0.5 ink-border pointer-events-none z-[101] -translate-x-1/2 -translate-y-8 opacity-0 scale-75 transition-all duration-150">
-    VIEW ↗</div>
+  <div id="cursor-label" style="transform: translate3d(-100px, -100px, 0);"
+    class="fixed top-0 left-0 pointer-events-none z-[101] will-change-transform">
+    <span
+      class="block font-hand font-bold text-xs bg-highlight-yellow text-ink-primary px-2 py-0.5 ink-border -translate-x-1/2 -translate-y-8 opacity-0 scale-75 transition-all duration-150">
+      VIEW ↗</span>
+  </div>
 
   <!-- ==================== SIGNATURE CONTINUOUS INK SCROLL LINE ==================== -->
   <svg id="signature-scroll-container" class="w-full h-full" viewBox="0 0 1440 6400" preserveAspectRatio="none"
     xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <!-- Filter for organic hand-drawn roughness on the signature line -->
-      <filter id="hand-roughness" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
     <!-- Dynamic SVG Path that curves through all 5 sections -->
     <path id="signature-ink-path" d="M 160 480 
              C 120 750, 480 820, 680 940 
@@ -81,8 +58,7 @@
              C 520 3920, 1080 4050, 840 4450 
              C 620 4800, 260 4950, 420 5350 
              C 540 5650, 820 5850, 720 6200" fill="none" stroke="#171717" stroke-width="2.5" stroke-linecap="round"
-      stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#hand-roughness)"
-      class="opacity-60 transition-all duration-300" />
+      stroke-linejoin="round" vector-effect="non-scaling-stroke" class="opacity-60" />
   </svg>
 
   <!-- ==================== 10. MINIMAL FLOATING NAVIGATION ==================== -->
@@ -492,7 +468,7 @@
               </svg>
 
               <!-- Profile Caption overlay -->
-              <div class="relative z-10 bg-paper/90 backdrop-blur-sm p-3 ink-border">
+              <div class="relative z-10 bg-paper/95 p-3 ink-border">
                 <div class="font-bold text-xs uppercase tracking-wider text-ink-primary">FIELD SPECIFICATION</div>
                 <div class="font-hand text-sm text-ink-secondary mt-0.5">Location: Planet Earth // Working Globally
                 </div>
