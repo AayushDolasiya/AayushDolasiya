@@ -33,7 +33,7 @@ if (sketchbookIntro) {
     }, { once: true });
 
     // Safety cleanup fallback
-    setTimeout(cleanupIntro, 1950);
+    setTimeout(cleanupIntro, 2550);
   }
 }
 
