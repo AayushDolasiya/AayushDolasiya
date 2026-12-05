@@ -192,7 +192,7 @@ body {
   justify-content: center;
   transform: translate3d(0, 0, 0);
   will-change: transform, opacity;
-  animation: introSheetExit 0.6s cubic-bezier(0.76, 0, 0.24, 1) 1.45s forwards;
+  animation: introSheetExit 0.5s cubic-bezier(0.76, 0, 0.24, 1) 1.15s forwards;
 }
 
 #sketchbook-intro.is-leaving {
@@ -234,7 +234,40 @@ body {
   transform-box: fill-box;
   transform: scale(0);
   opacity: 0;
-  animation: introDotPop 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) 1.15s forwards;
+  animation: introDotPop 0.16s cubic-bezier(0.34, 1.56, 0.64, 1) 0.90s forwards;
+}
+
+.intro-role-wrap {
+  margin-top: 0.55rem;
+  display: flex;
+  justify-content: center;
+}
+
+.intro-role-badge {
+  position: relative;
+  display: inline-block;
+  padding: 0.2rem 0.85rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(0.75rem, 2.2vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #171717;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(4px);
+  animation: introRoleIn 0.22s ease-out 0.78s forwards;
+}
+
+.intro-role-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0.08em -0.25em;
+  background-color: rgba(245, 213, 71, 0.85);
+  z-index: -1;
+  border-radius: 3px 6px 4px 7px;
+  transform: scaleX(0) rotate(-1deg) skewX(-3deg);
+  transform-origin: left center;
+  animation: introHighlightSwipe 0.26s cubic-bezier(0.22, 1, 0.36, 1) 0.82s forwards;
 }
 
 .intro-page-curl {
@@ -248,7 +281,20 @@ body {
   transform-origin: bottom right;
   transform: scale(0);
   opacity: 0;
-  animation: introCurlIn 0.35s ease-out 1.15s forwards;
+  animation: introCurlIn 0.28s ease-out 0.90s forwards;
+}
+
+@keyframes introRoleIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introHighlightSwipe {
+  to {
+    transform: scaleX(1) rotate(-1deg) skewX(-3deg);
+  }
 }
 
 @keyframes introDrawStroke {

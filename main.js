@@ -26,7 +26,7 @@ if (sketchbookIntro) {
   }, { once: true });
 
   // Safety cleanup fallback
-  setTimeout(cleanupIntro, 2300);
+  setTimeout(cleanupIntro, 1950);
 }
 
 // 2. Custom Hand-Drawn Cursor Logic (Desktop fine-pointer only, GPU-composited + rAF)
