@@ -1,32 +1,40 @@
-// 1. Concept 1 Ink Signature Intro Preloader (click/Esc to skip, auto-cleans up)
+// 1. Concept 1 Ink Signature Intro Preloader (shows once per visit/tab, skipped on reload)
 const sketchbookIntro = document.getElementById('sketchbook-intro');
 if (sketchbookIntro) {
-  let introRemoved = false;
-  const cleanupIntro = () => {
-    if (introRemoved) return;
-    introRemoved = true;
+  if (document.documentElement.classList.contains('intro-seen')) {
     sketchbookIntro.remove();
-  };
+  } else {
+    try {
+      sessionStorage.setItem('sketchbook_intro_seen', '1');
+    } catch (e) {}
 
-  const dismissIntro = () => {
-    if (introRemoved || sketchbookIntro.classList.contains('is-leaving')) return;
-    sketchbookIntro.classList.add('is-leaving');
-    setTimeout(cleanupIntro, 450);
-  };
+    let introRemoved = false;
+    const cleanupIntro = () => {
+      if (introRemoved) return;
+      introRemoved = true;
+      sketchbookIntro.remove();
+    };
 
-  sketchbookIntro.addEventListener('animationend', (e) => {
-    if (e.target === sketchbookIntro && (e.animationName === 'introSheetExit' || e.animationName === 'introSheetDismiss')) {
-      cleanupIntro();
-    }
-  });
+    const dismissIntro = () => {
+      if (introRemoved || sketchbookIntro.classList.contains('is-leaving')) return;
+      sketchbookIntro.classList.add('is-leaving');
+      setTimeout(cleanupIntro, 450);
+    };
 
-  sketchbookIntro.addEventListener('click', dismissIntro, { once: true });
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') dismissIntro();
-  }, { once: true });
+    sketchbookIntro.addEventListener('animationend', (e) => {
+      if (e.target === sketchbookIntro && (e.animationName === 'introSheetExit' || e.animationName === 'introSheetDismiss')) {
+        cleanupIntro();
+      }
+    });
 
-  // Safety cleanup fallback
-  setTimeout(cleanupIntro, 1950);
+    sketchbookIntro.addEventListener('click', dismissIntro, { once: true });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') dismissIntro();
+    }, { once: true });
+
+    // Safety cleanup fallback
+    setTimeout(cleanupIntro, 1950);
+  }
 }
 
 // 2. Custom Hand-Drawn Cursor Logic (Desktop fine-pointer only, GPU-composited + rAF)

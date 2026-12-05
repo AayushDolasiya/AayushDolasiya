@@ -21,6 +21,13 @@
   <!-- Pre-built Tailwind CSS -->
   <link rel="stylesheet" href="tailwind.css">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      if (sessionStorage.getItem('sketchbook_intro_seen') === '1') {
+        document.documentElement.classList.add('intro-seen');
+      }
+    } catch (e) {}
+  </script>
   <noscript><style>#sketchbook-intro{display:none!important;}</style></noscript>
 </head>
 
