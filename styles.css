@@ -154,18 +154,6 @@ body {
   background-size: 28px 28px;
 }
 
-/* SVG scroll line container */
-#signature-scroll-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 6;
-  overflow: visible;
-}
-
 /* Subtle paper noise layer */
 .paper-texture-overlay {
   position: fixed;

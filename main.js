@@ -95,43 +95,6 @@ if (cursor && cursorLabel) {
   });
 }
 
-// 3. Signature Continuous Ink Scroll Line Animation (rAF-throttled)
-const signaturePath = document.getElementById('signature-ink-path');
-if (signaturePath) {
-  const pathLength = signaturePath.getTotalLength();
-  signaturePath.style.strokeDasharray = pathLength;
-  signaturePath.style.strokeDashoffset = pathLength;
-
-  let maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-  let scrollRafPending = false;
-  let lastOffset = -1;
-
-  const updateScrollLine = () => {
-    scrollRafPending = false;
-    const scrollPercentage = window.scrollY / maxScroll;
-    const drawLength = pathLength * Math.min(Math.max(scrollPercentage * 1.1, 0.05), 1);
-    const nextOffset = pathLength - drawLength;
-    if (Math.abs(nextOffset - lastOffset) > 0.5) {
-      lastOffset = nextOffset;
-      signaturePath.style.strokeDashoffset = nextOffset;
-    }
-  };
-
-  const scheduleScrollLine = () => {
-    if (!scrollRafPending) {
-      scrollRafPending = true;
-      requestAnimationFrame(updateScrollLine);
-    }
-  };
-
-  window.addEventListener('scroll', scheduleScrollLine, { passive: true });
-  window.addEventListener('resize', () => {
-    maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-    scheduleScrollLine();
-  }, { passive: true });
-  updateScrollLine();
-}
-
 // 4. Active Navigation Observer with Imperfect Oval
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-link');
