@@ -125,7 +125,7 @@ export const content = {
   projects: [
     {
       id: "project-1",
-      folderLabel: "Project 1",
+      folderLabel: "Modern Furniture",
       name: "Modern. Furniture Brands",
       tldr: "A warm Scandinavian minimalist furniture storefront built with a zero-dependency Node.js backend and serverless Vercel architecture. Reduced image payload by 98.4% (45 MB → 711 KB) via WebP optimization, with a 4-angle product viewer, persistent cart/wishlist, Indian pincode serviceability checks, and Razorpay payment verification.",
       tech: "JavaScript, Tailwind CSS, Node.js, Upstash Redis, Vercel",
