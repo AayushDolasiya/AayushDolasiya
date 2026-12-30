@@ -42,7 +42,7 @@ export const content = {
     github: "https://github.com/AayushDolasiya",
     linkedin: "https://www.linkedin.com/in/aayush-dolasiya-498a2241a/",
     availability: "Open for frontend roles & freelance projects",
-    resumeUrl: "N/A",
+    resumeUrl: "./resume.pdf",
   },
 
   home: {

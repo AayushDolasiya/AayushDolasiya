@@ -258,12 +258,40 @@ export function JokeWindowBody({ file }: { file: TrashFile }) {
 
 /* ==================== RESUME INFO WINDOW ==================== */
 export function ResumeInfoBody() {
+  const resumeHref = content.profile.resumeUrl;
   return (
-    <div className="p-6 space-y-3 text-center">
-      <p className="text-[16px] font-bold text-[#111]">{content.profile.resumeUrl}</p>
-      <p className="text-[13.5px] text-[var(--muted)] leading-relaxed">
-        {content.smallWindows.resumeMissingNote}
-      </p>
+    <div className="p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="text-[16px] font-bold text-[#111]">{content.profile.name} — Resume</h3>
+          <p className="text-[12.5px] text-[var(--muted)]">{content.profile.role}</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <a
+            href={resumeHref}
+            target="_blank"
+            rel="noreferrer"
+            className="px-3.5 py-1.5 rounded-full bg-[#EFEFEC] text-[#111] text-[12.5px] font-medium hover:bg-[#E4E4E0] transition-colors"
+          >
+            Open ↗
+          </a>
+          <a
+            href={resumeHref}
+            download="Aayush_Dolasiya_Resume.pdf"
+            className="px-3.5 py-1.5 rounded-full bg-[#111] text-white text-[12.5px] font-medium hover:bg-[#2E2E2E] transition-colors"
+          >
+            Download PDF ↓
+          </a>
+        </div>
+      </div>
+
+      <div className="w-full h-[520px] rounded-lg overflow-hidden border border-[#E2E2DC] bg-[#F6F6F2]">
+        <iframe
+          src={resumeHref}
+          title={`${content.profile.name} Resume`}
+          className="w-full h-full border-0"
+        />
+      </div>
     </div>
   );
 }
