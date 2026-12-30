@@ -36,13 +36,13 @@ export const content = {
   profile: {
     name: "Aayush Dolasiya",
     firstName: "Aayush",
-    role: "Creative Full-Stack Developer",
-    city: "[CITY]",
+    role: "Frontend Developer",
+    city: "Ahmedabad",
     email: "aayushdolasiya226@gmail.com",
     github: "https://github.com/AayushDolasiya",
     linkedin: "https://www.linkedin.com/in/aayush-dolasiya-498a2241a/",
-    availability: "Open for selected projects & full-stack roles",
-    resumeUrl: "[RESUME URL]",
+    availability: "Open for frontend roles & freelance projects",
+    resumeUrl: "N/A",
   },
 
   home: {
@@ -76,9 +76,13 @@ export const content = {
 
   about: {
     greeting: "Hi, I'm Aayush! 👋",
-    bio: "I'm a Creative Full-Stack Developer based in [CITY]. Over the past 5+ years, I've navigated the intersection of creative frontend engineering, scalable cloud systems, and high-impact digital experiences — turning ideas into fast, accessible, and interactive websites.",
+    bio: "I'm a Frontend Developer based in Ahmedabad who turns ideas into fast, responsive, and accessible web apps. Through hands-on projects in React, TypeScript, and modern CSS, I focus on clean UI architecture, smooth interactions, and real-world performance.",
     hobbiesHeading: "When I'm not coding, you'll find me:",
-    hobbies: ["[HOBBY 1]", "[HOBBY 2]", "[HOBBY 3]"],
+    hobbies: [
+      "Exploring creative UI designs on Dribbble & Awwwards",
+      "Typography & minimal visual design",
+      "Gaming",
+    ],
     closing: "Let's work together:",
     photos: [
       {
@@ -109,16 +113,20 @@ export const content = {
 
   skills: [
     {
-      category: "Frontend",
-      items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
+      category: "Core Frontend",
+      items: ["HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript", "React", "Next.js", "Tailwind CSS"],
     },
     {
-      category: "Backend & Data",
-      items: ["Node.js", "Express", "Fastify", "WebSockets", "gRPC", "PostgreSQL", "Redis", "MongoDB"],
+      category: "UI, State & Performance",
+      items: ["Responsive Design", "Framer Motion", "CSS Animations", "REST APIs", "Zustand / Context API", "Core Web Vitals", "Accessibility (a11y)"],
     },
     {
       category: "Workflow & Tools",
-      items: ["Git", "GitHub", "Docker", "Vercel", "Figma", "VS Code", "Neovim"],
+      items: ["Git", "GitHub", "Vite", "npm", "Vercel", "Chrome DevTools", "VS Code"],
+    },
+    {
+      category: "AI Tools",
+      items: ["Claude", "ChatGPT", "Antigravity"],
     },
   ] satisfies SkillGroup[],
 
@@ -182,7 +190,7 @@ export const content = {
       {
         id: "q1",
         question: "What kind of developer are you?",
-        answer: "A creative full-stack developer who cares about how things look and how they feel to use.",
+        answer: "A frontend developer who cares about how things look and how they feel to use.",
       },
       {
         id: "q2",
